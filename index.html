@@ -30,7 +30,6 @@
     color: var(--azul-rey);
   }
 
-  /* PANTALLA DE ACCESO */
   #pantalla-login {
     min-height: 100vh;
     display: flex;
@@ -51,323 +50,145 @@
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
   }
 
-  .caja-login h1 {
-    margin: 0 0 6px 0;
-    font-size: 20px;
-    color: var(--azul-rey);
-  }
-
-  .caja-login p {
-    margin: 0 0 18px 0;
-    font-size: 13px;
-    color: #556b96;
-  }
-
+  .caja-login h1 { margin: 0 0 6px 0; font-size: 20px; color: var(--azul-rey); }
+  .caja-login p { margin: 0 0 18px 0; font-size: 13px; color: #556b96; }
   .caja-login input {
-    width: 100%;
-    padding: 12px;
-    font-size: 16px;
-    text-align: center;
-    border: 2px solid var(--azul-rey);
-    border-radius: 10px;
-    margin-bottom: 14px;
-    outline: none;
+    width: 100%; padding: 12px; font-size: 16px; text-align: center;
+    border: 2px solid var(--azul-rey); border-radius: 10px; margin-bottom: 14px; outline: none;
   }
 
   .btn-naranja {
-    background-color: var(--naranja);
-    color: var(--blanco);
-    border: none;
-    padding: 13px;
-    width: 100%;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
+    background-color: var(--naranja); color: var(--blanco); border: none;
+    padding: 13px; width: 100%; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer;
   }
+  .btn-naranja:active { background-color: var(--naranja-hover); }
 
-  .btn-naranja:active {
-    background-color: var(--naranja-hover);
-  }
-
-  /* APP PRINCIPAL */
-  #app-inventario {
-    display: none;
-  }
+  #app-inventario { display: none; }
 
   .header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: var(--azul-rey);
-    color: var(--blanco);
+    position: sticky; top: 0; z-index: 100;
+    background-color: var(--azul-rey); color: var(--blanco);
     box-shadow: 0 4px 12px rgba(0, 38, 115, 0.25);
   }
 
   .barra-top {
-    padding: 12px 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
+  .barra-top h2 { margin: 0; font-size: 16px; }
 
-  .barra-top h2 {
-    margin: 0;
-    font-size: 16px;
+  .acciones-top { display: flex; gap: 8px; align-items: center; }
+
+  .btn-nuevo {
+    background-color: var(--naranja); border: 1.5px solid var(--blanco);
+    color: var(--blanco); padding: 6px 12px; border-radius: 8px;
+    font-size: 12px; font-weight: bold; cursor: pointer;
   }
 
   .btn-salir {
-    background: rgba(255, 255, 255, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: var(--blanco);
-    padding: 5px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
+    background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--blanco); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer;
   }
 
   .tabs-pilares {
-    background: var(--blanco);
-    padding: 8px 10px;
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    border-bottom: 2px solid #dce4f5;
+    background: var(--blanco); padding: 8px 10px; display: flex; gap: 6px;
+    overflow-x: auto; border-bottom: 2px solid #dce4f5;
   }
 
   .tab-btn {
-    flex: 1;
-    padding: 8px 12px;
-    border: 1.5px solid var(--azul-rey);
-    background: var(--blanco);
-    color: var(--azul-rey);
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
+    flex: 1; padding: 8px 12px; border: 1.5px solid var(--azul-rey);
+    background: var(--blanco); color: var(--azul-rey); border-radius: 8px;
+    font-size: 13px; font-weight: bold; cursor: pointer; white-space: nowrap;
   }
+  .tab-btn.activo { background: var(--naranja); border-color: var(--naranja); color: var(--blanco); }
 
-  .tab-btn.activo {
-    background: var(--naranja);
-    border-color: var(--naranja);
-    color: var(--blanco);
-  }
-
-  .contenedor {
-    max-width: 900px;
-    margin: 12px auto;
-    padding: 0 10px 60px 10px;
-  }
+  .contenedor { max-width: 900px; margin: 12px auto; padding: 0 10px 60px 10px; }
 
   .buscador-box {
-    background: var(--blanco);
-    padding: 10px;
-    border-radius: 10px;
-    margin-bottom: 12px;
-    box-shadow: 0 2px 8px rgba(0, 56, 168, 0.06);
+    background: var(--blanco); padding: 10px; border-radius: 10px;
+    margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0, 56, 168, 0.06);
   }
-
   .buscador-box input {
-    width: 100%;
-    padding: 10px 12px;
-    border: 2px solid var(--azul-rey);
-    border-radius: 8px;
-    font-size: 15px;
-    outline: none;
+    width: 100%; padding: 10px 12px; border: 2px solid var(--azul-rey);
+    border-radius: 8px; font-size: 15px; outline: none;
   }
 
-  .lista-productos {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  @media (min-width: 680px) {
-    .lista-productos {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
+  .lista-productos { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 680px) { .lista-productos { grid-template-columns: repeat(2, 1fr); } }
 
   .card-item {
-    background: var(--blanco);
-    border: 1px solid #dce4f5;
-    border-left: 4px solid var(--azul-rey);
-    border-radius: 10px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    background: var(--blanco); border: 1px solid #dce4f5; border-left: 4px solid var(--azul-rey);
+    border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 12px;
     box-shadow: 0 2px 6px rgba(0, 56, 168, 0.05);
   }
-
   .card-item img {
-    width: 68px;
-    height: 68px;
-    object-fit: contain;
-    border-radius: 8px;
-    border: 1px solid #e2e8f0;
-    background: var(--blanco);
-    flex-shrink: 0;
+    width: 68px; height: 68px; object-fit: contain; border-radius: 8px;
+    border: 1px solid #e2e8f0; background: var(--blanco); flex-shrink: 0;
   }
 
-  .info-item {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .info-item h3 {
-    margin: 0 0 4px 0;
-    font-size: 14px;
-    color: var(--azul-rey);
-  }
-
-  .info-item .meta {
-    font-size: 12px;
-    color: #556b96;
-    margin-bottom: 6px;
-  }
-
-  .precio-tag {
-    font-weight: 800;
-    color: var(--naranja);
-    font-size: 15px;
-  }
+  .info-item { flex: 1; min-width: 0; }
+  .info-item h3 { margin: 0 0 4px 0; font-size: 14px; color: var(--azul-rey); }
+  .info-item .meta { font-size: 12px; color: #556b96; margin-bottom: 6px; }
+  .precio-tag { font-weight: 800; color: var(--naranja); font-size: 15px; }
 
   .estado-pill {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-left: 6px;
+    display: inline-block; padding: 2px 8px; border-radius: 12px;
+    font-size: 11px; font-weight: bold; margin-left: 6px;
   }
-
   .disp { background: var(--verde-claro); color: var(--verde); }
   .agot { background: var(--naranja-claro); color: var(--naranja-hover); }
 
   .btn-editar {
-    background-color: var(--azul-rey);
-    color: var(--blanco);
-    border: none;
-    padding: 9px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    flex-shrink: 0;
+    background-color: var(--azul-rey); color: var(--blanco); border: none;
+    padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0;
   }
+  .btn-editar:active { background-color: var(--naranja); }
 
-  .btn-editar:active {
-    background-color: var(--naranja);
-  }
-
-  /* MODAL DE EDICIÓN */
   #modal-edicion {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 26, 77, 0.78);
-    z-index: 500;
-    overflow-y: auto;
-    padding: 16px 12px 50px 12px;
+    display: none; position: fixed; inset: 0; background: rgba(0, 26, 77, 0.78);
+    z-index: 500; overflow-y: auto; padding: 16px 12px 50px 12px;
   }
 
   .modal-box {
-    background: var(--blanco);
-    max-width: 440px;
-    margin: 0 auto;
-    border-radius: 14px;
-    padding: 18px;
-    border-top: 6px solid var(--naranja);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    background: var(--blanco); max-width: 440px; margin: 0 auto; border-radius: 14px;
+    padding: 18px; border-top: 6px solid var(--naranja); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
   }
 
   .modal-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 10px;
-    margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px;
   }
-
-  .modal-top h3 {
-    margin: 0;
-    font-size: 17px;
-    color: var(--azul-rey);
-  }
+  .modal-top h3 { margin: 0; font-size: 17px; color: var(--azul-rey); }
 
   .btn-cerrar {
-    background: #eef3fc;
-    border: none;
-    color: var(--azul-rey);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    font-size: 22px;
-    font-weight: bold;
-    cursor: pointer;
+    background: #eef3fc; border: none; color: var(--azul-rey);
+    width: 32px; height: 32px; border-radius: 50%; font-size: 22px; font-weight: bold; cursor: pointer;
   }
 
-  .campo {
-    margin-bottom: 12px;
-  }
-
-  .campo label {
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--azul-oscuro);
-    margin-bottom: 4px;
-  }
-
+  .campo { margin-bottom: 12px; }
+  .campo label { display: block; font-size: 12px; font-weight: bold; color: var(--azul-oscuro); margin-bottom: 4px; }
   .campo input, .campo select {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 14px;
-    color: var(--azul-oscuro);
-    outline: none;
+    width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+    border-radius: 8px; font-size: 14px; color: var(--azul-oscuro); outline: none; background: var(--blanco);
   }
-
-  .campo input:focus {
-    border-color: var(--azul-rey);
-  }
+  .campo input:focus, .campo select:focus { border-color: var(--azul-rey); }
 
   .preview-foto {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--gris-suave);
-    padding: 10px;
-    border-radius: 8px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--gris-suave); padding: 10px; border-radius: 8px;
   }
-
   .preview-foto img {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-    background: var(--blanco);
-    border-radius: 6px;
-    border: 1px solid #cbd5e1;
+    width: 64px; height: 64px; object-fit: contain; background: var(--blanco);
+    border-radius: 6px; border: 1px solid #cbd5e1;
   }
 
   .estado-guardando {
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--azul-rey);
-    margin-top: 10px;
-    display: none;
+    text-align: center; font-size: 13px; font-weight: bold;
+    color: var(--azul-rey); margin-top: 10px; display: none;
   }
 </style>
 </head>
 <body>
 
-<!-- PANTALLA DE ACCESO -->
 <div id="pantalla-login">
   <div class="caja-login">
     <h1>Control de Inventario</h1>
@@ -377,12 +198,14 @@
   </div>
 </div>
 
-<!-- PANEL PRINCIPAL DE INVENTARIO -->
 <div id="app-inventario">
   <div class="header">
     <div class="barra-top">
       <h2>Inventario • Portafolio RB</h2>
-      <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+      <div class="acciones-top">
+        <button class="btn-nuevo" onclick="abrirNuevo()">+ Nuevo</button>
+        <button class="btn-salir" onclick="cerrarSesion()">Salir</button>
+      </div>
     </div>
     <div class="tabs-pilares">
       <button class="tab-btn activo" onclick="filtrarPilar('Todos', this)">Todos</button>
@@ -401,22 +224,31 @@
   </div>
 </div>
 
-<!-- MODAL EDITAR PRODUCTO -->
 <div id="modal-edicion">
   <div class="modal-box">
     <div class="modal-top">
-      <h3>Editar Producto</h3>
+      <h3 id="modal-titulo">Editar Producto</h3>
       <button class="btn-cerrar" onclick="cerrarModal()">×</button>
+    </div>
+
+    <div class="campo" id="campo-pilar">
+      <label>Categoría / Pilar</label>
+      <select id="edit-pilar">
+        <option value="1621120624">Alimentos</option>
+        <option value="1233616569">Cervezas</option>
+        <option value="397135087">Bebidas</option>
+        <option value="2145901785">P&G</option>
+      </select>
     </div>
 
     <div class="campo">
       <label>Nombre del Producto</label>
-      <input type="text" id="edit-nombre">
+      <input type="text" id="edit-nombre" placeholder="Ej: Harina PAN 1Kg">
     </div>
 
     <div class="campo">
       <label>Presentación / Descripción</label>
-      <input type="text" id="edit-descripcion">
+      <input type="text" id="edit-descripcion" placeholder="Ej: Bulto de 20 Unidades">
     </div>
 
     <div class="campo">
@@ -432,7 +264,7 @@
     <div class="campo">
       <label>Foto del Producto (Subir desde galería/cámara)</label>
       <div class="preview-foto">
-        <img id="edit-preview" src="" alt="Vista previa">
+        <img id="edit-preview" src="https://via.placeholder.com/150?text=Sin+Foto" alt="Vista previa">
         <input type="file" id="edit-foto-file" accept="image/*" onchange="previsualizarFoto(event)">
       </div>
     </div>
@@ -443,9 +275,6 @@
 </div>
 
 <script>
-  // ==========================================
-  // CONFIGURACIÓN (EDITABLE)
-  // ==========================================
   const SHEET_ID = "1Zet-YaWkK6zFcgQ5WL7EzwFdpGhan02Yd3a_antbaB4";
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdHr59vIp4MM02thZV_PN7aa4ccLVHx6ymXhI-2o_hT2jnpZZP34FhxQEXBlUqAPxM/exec";
   const CLAVE_ACCESO = "1234";
@@ -456,16 +285,15 @@
     { pilar: "Bebidas",   gid: "397135087"  },
     { pilar: "P&G",       gid: "2145901785" }
   ];
-  // ==========================================
 
   let inventario = [];
   let pilarFiltro = "Todos";
   let productoEditando = null;
+  let esModoNuevo = false;
   let fotoBase64Nueva = null;
   let fotoNombreNueva = null;
   let fotoTipoNueva = null;
 
-  // Convierte correctamente montos con coma o punto (ej. "28,54" -> 28.54)
   function convertirANumero(valor) {
     if (typeof valor === "number") return valor;
     if (!valor) return 0;
@@ -479,8 +307,7 @@
   }
 
   function iniciarSesion() {
-    const clave = document.getElementById("input-clave").value;
-    if (clave === CLAVE_ACCESO) {
+    if (document.getElementById("input-clave").value === CLAVE_ACCESO) {
       sessionStorage.setItem("admin_rb_ok", "1");
       mostrarPanel();
     } else {
@@ -601,15 +428,41 @@
     }).join('');
   }
 
-  function abrirEdicion(gid, fila) {
-    productoEditando = inventario.find(p => p.gid === gid && p.fila === fila);
-    if (!productoEditando) return;
-
+  function limpiarFormularioModal() {
     fotoBase64Nueva = null;
     fotoNombreNueva = null;
     fotoTipoNueva = null;
     document.getElementById("edit-foto-file").value = "";
+  }
 
+  function abrirNuevo() {
+    esModoNuevo = true;
+    productoEditando = null;
+    limpiarFormularioModal();
+
+    document.getElementById("modal-titulo").innerText = "Nuevo Producto";
+    document.getElementById("campo-pilar").style.display = "block";
+    document.getElementById("edit-nombre").value = "";
+    document.getElementById("edit-descripcion").value = "";
+    document.getElementById("edit-precio").value = "";
+    document.getElementById("edit-stock").value = "1";
+    document.getElementById("edit-preview").src = "https://via.placeholder.com/150?text=Sin+Foto";
+
+    const selectPilar = document.getElementById("edit-pilar");
+    const pestanaActiva = PESTANAS.find(p => p.pilar === pilarFiltro);
+    if (pestanaActiva) selectPilar.value = pestanaActiva.gid;
+
+    document.getElementById("modal-edicion").style.display = "block";
+  }
+
+  function abrirEdicion(gid, fila) {
+    esModoNuevo = false;
+    productoEditando = inventario.find(p => p.gid === gid && p.fila === fila);
+    if (!productoEditando) return;
+    limpiarFormularioModal();
+
+    document.getElementById("modal-titulo").innerText = "Editar Producto";
+    document.getElementById("campo-pilar").style.display = "none";
     document.getElementById("edit-nombre").value = productoEditando.nombre;
     document.getElementById("edit-descripcion").value = productoEditando.descripcion;
     document.getElementById("edit-precio").value = productoEditando.precio.toFixed(2).replace('.', ',');
@@ -639,9 +492,15 @@
   }
 
   async function guardarCambios() {
-    if (!productoEditando) return;
+    if (!esModoNuevo && !productoEditando) return;
 
+    const nombreVal = document.getElementById("edit-nombre").value.trim();
     const precioNumerico = convertirANumero(document.getElementById("edit-precio").value);
+
+    if (!nombreVal) {
+      alert("Escribe el nombre del producto.");
+      return;
+    }
     if (precioNumerico <= 0) {
       alert("Ingresa un precio válido.");
       return;
@@ -652,11 +511,17 @@
     btn.disabled = true;
     msg.style.display = "block";
 
+    const selectPilar = document.getElementById("edit-pilar");
+    const gidSeleccionado = esModoNuevo ? selectPilar.value : productoEditando.gid;
+    const pilarTexto = esModoNuevo ? selectPilar.options[selectPilar.selectedIndex].text : productoEditando.pilar;
+
     const payload = {
       clave: CLAVE_ACCESO,
-      gid: productoEditando.gid,
-      fila: productoEditando.fila,
-      nombre: document.getElementById("edit-nombre").value.trim(),
+      esNuevo: esModoNuevo,
+      gid: gidSeleccionado,
+      pilarNombre: pilarTexto,
+      fila: esModoNuevo ? null : productoEditando.fila,
+      nombre: nombreVal,
       descripcion: document.getElementById("edit-descripcion").value.trim(),
       precio: precioNumerico,
       stock: document.getElementById("edit-stock").value.trim()
@@ -681,12 +546,12 @@
         msg.style.display = "none";
         cerrarModal();
         cargarInventario();
-        alert("Producto actualizado correctamente.");
+        alert(esModoNuevo ? "Producto agregado correctamente." : "Producto actualizado correctamente.");
       }, 1500);
     } catch (error) {
       btn.disabled = false;
       msg.style.display = "none";
-      alert("Error al guardar los cambios.");
+      alert("Error al guardar.");
     }
   }
 
