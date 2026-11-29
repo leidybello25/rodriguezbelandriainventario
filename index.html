@@ -421,7 +421,7 @@
 
     <div class="campo">
       <label>Precio ($ USD)</label>
-      <input type="number" step="0.01" id="edit-precio">
+      <input type="text" inputmode="decimal" id="edit-precio" placeholder="Ej: 28,54">
     </div>
 
     <div class="campo">
@@ -448,7 +448,7 @@
   // ==========================================
   const SHEET_ID = "1Zet-YaWkK6zFcgQ5WL7EzwFdpGhan02Yd3a_antbaB4";
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdHr59vIp4MM02thZV_PN7aa4ccLVHx6ymXhI-2o_hT2jnpZZP34FhxQEXBlUqAPxM/exec";
-  const CLAVE_ACCESO = "1234"; // Debe coincidir con CLAVE_ADMIN en Apps Script
+  const CLAVE_ACCESO = "1234";
 
   const PESTANAS = [
     { pilar: "Alimentos", gid: "1621120624" },
@@ -464,6 +464,19 @@
   let fotoBase64Nueva = null;
   let fotoNombreNueva = null;
   let fotoTipoNueva = null;
+
+  // Convierte correctamente montos con coma o punto (ej. "28,54" -> 28.54)
+  function convertirANumero(valor) {
+    if (typeof valor === "number") return valor;
+    if (!valor) return 0;
+    let limpio = valor.toString().trim().replace(/[^0-9.,-]/g, "");
+    if (limpio.includes(",") && limpio.includes(".")) {
+      limpio = limpio.replace(/\./g, "").replace(",", ".");
+    } else if (limpio.includes(",")) {
+      limpio = limpio.replace(",", ".");
+    }
+    return parseFloat(limpio) || 0;
+  }
 
   function iniciarSesion() {
     const clave = document.getElementById("input-clave").value;
@@ -529,7 +542,7 @@
           pilar: item.pilar,
           fila: idx + 2,
           nombre: cols[0] || "",
-          precio: parseFloat((cols[2] || "0").replace(/[^0-9.-]+/g, "")) || 0,
+          precio: convertirANumero(cols[2]),
           descripcion: cols[3] || "",
           imagenOriginal: cols[4] || "",
           imagenVista: formatearImagenDrive(cols[4]),
@@ -599,7 +612,7 @@
 
     document.getElementById("edit-nombre").value = productoEditando.nombre;
     document.getElementById("edit-descripcion").value = productoEditando.descripcion;
-    document.getElementById("edit-precio").value = productoEditando.precio;
+    document.getElementById("edit-precio").value = productoEditando.precio.toFixed(2).replace('.', ',');
     document.getElementById("edit-stock").value = productoEditando.stock;
     document.getElementById("edit-preview").src = productoEditando.imagenVista;
 
@@ -628,6 +641,12 @@
   async function guardarCambios() {
     if (!productoEditando) return;
 
+    const precioNumerico = convertirANumero(document.getElementById("edit-precio").value);
+    if (precioNumerico <= 0) {
+      alert("Ingresa un precio válido.");
+      return;
+    }
+
     const btn = document.getElementById("btn-guardar");
     const msg = document.getElementById("msg-guardando");
     btn.disabled = true;
@@ -639,7 +658,7 @@
       fila: productoEditando.fila,
       nombre: document.getElementById("edit-nombre").value.trim(),
       descripcion: document.getElementById("edit-descripcion").value.trim(),
-      precio: document.getElementById("edit-precio").value,
+      precio: precioNumerico,
       stock: document.getElementById("edit-stock").value.trim()
     };
 
